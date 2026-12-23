@@ -4,10 +4,10 @@
 # -- Number of desired pod replicas
 replicaCount: 1
 
-# -- Container image configuration (built from `Containerfile` in this chart directory)
+# -- Container image configuration (built and pushed to GHCR by `.github/workflows/build-github-mcp-proxy.yaml`)
 image:
   # -- Container image repository
-  repository: ghcr.io/neuronbutter/github-mcp-proxy
+  repository: ghcr.io/neeron/github-mcp-proxy
   # -- Container image tag
   tag: "0.1.0"
   # -- Container image pull policy

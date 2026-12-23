@@ -1,6 +1,7 @@
-# Build with Podman (no Docker-in-Docker required in Kubernetes):
-#   podman build -t ghcr.io/neuronbutter/github-mcp-proxy:0.1.0 -f Containerfile .
-#   podman push ghcr.io/neuronbutter/github-mcp-proxy:0.1.0
+# Built and pushed automatically via .github/workflows/build-github-mcp-proxy.yaml
+# to ghcr.io/neeron/github-mcp-proxy (tags: <chart-version>, latest, sha-<short>).
+# Local build with Podman (no Docker-in-Docker required in Kubernetes):
+#   podman build -t ghcr.io/neeron/github-mcp-proxy:0.1.0 -f Containerfile .
 #
 # Architecture:
 #   Client (Gemini / MCP)

@@ -4,7 +4,7 @@ Users can override any of these keys in their own values.yaml or --set flags.
 */}}
 {{- define "github-mcp-proxy.values.defaults" -}}
 {{- $image := .Values.image | default dict -}}
-{{- $imageRepo := default "ghcr.io/neuronbutter/github-mcp-proxy" $image.repository -}}
+{{- $imageRepo := default "ghcr.io/neeron/github-mcp-proxy" $image.repository -}}
 {{- $imageTag := default "0.1.0" $image.tag -}}
 {{- $imagePullPolicy := default "IfNotPresent" $image.pullPolicy -}}
 {{- $port := default 8000 .Values.port | int -}}

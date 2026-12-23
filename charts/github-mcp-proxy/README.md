@@ -39,9 +39,9 @@ helm install github-mcp-proxy neeron/github-mcp-proxy --version 0.1.0
 |-----|------|---------|-------------|
 | env | object | `{"PORT":"8000","TZ":"Australia/Sydney","UPSTREAM_MCP_URL":"https://api.githubcopilot.com/mcp/"}` | Additional environment variables passed to the proxy container |
 | existingSecret | string | `""` | Existing Secret name containing `GITHUB_PERSONAL_ACCESS_TOKEN` and `SUPERGATEWAY_API_KEY` |
-| image | object | `{"pullPolicy":"IfNotPresent","repository":"ghcr.io/neuronbutter/github-mcp-proxy","tag":"0.1.0"}` | Container image configuration (built from `Containerfile` in this chart directory) |
+| image | object | `{"pullPolicy":"IfNotPresent","repository":"ghcr.io/neeron/github-mcp-proxy","tag":"0.1.0"}` | Container image configuration (built and pushed to GHCR by `.github/workflows/build-github-mcp-proxy.yaml`) |
 | image.pullPolicy | string | `"IfNotPresent"` | Container image pull policy |
-| image.repository | string | `"ghcr.io/neuronbutter/github-mcp-proxy"` | Container image repository |
+| image.repository | string | `"ghcr.io/neeron/github-mcp-proxy"` | Container image repository |
 | image.tag | string | `"0.1.0"` | Container image tag |
 | port | int | `8000` | Port exposed by the outer supergateway Streamable HTTP listener |
 | replicaCount | int | `1` | Number of desired pod replicas |
