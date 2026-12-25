@@ -1,0 +1,40 @@
+# Default values for github-mcp-proxy.
+# This chart utilizes the bjw-s common library chart to generate Kubernetes resources.
+
+# -- Number of desired pod replicas
+replicaCount: 1
+
+# -- Container image configuration (built and pushed to GHCR by `.github/workflows/build-github-mcp-proxy.yaml`)
+image:
+  # -- Container image repository
+  repository: ghcr.io/neeron/github-mcp-proxy
+  # -- Container image tag
+  tag: "0.1.0"
+  # -- Container image pull policy
+  pullPolicy: IfNotPresent
+
+# -- Port exposed by the outer supergateway Streamable HTTP listener
+port: 8000
+
+# -- Existing Secret name containing `GITHUB_PERSONAL_ACCESS_TOKEN` and `SUPERGATEWAY_API_KEY`
+existingSecret: ""
+
+# -- Additional environment variables passed to the proxy container
+env:
+  TZ: Australia/Sydney
+  PORT: "8000"
+  UPSTREAM_MCP_URL: "https://api.githubcopilot.com/mcp/"
+
+# -- Container resource requests and limits
+resources:
+  requests:
+    cpu: 25m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
+# -- Optional Service overrides (passed straight to bjw-s common `service`)
+service: {}
+
+# -- Optional Gateway API route overrides (passed straight to bjw-s common `route`)
+route: {}

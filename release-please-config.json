@@ -5,6 +5,11 @@
       "release-type": "helm",
       "package-name": "cloudflared",
       "changelog-path": "CHANGELOG.md"
+    },
+    "charts/github-mcp-proxy": {
+      "release-type": "helm",
+      "package-name": "github-mcp-proxy",
+      "changelog-path": "CHANGELOG.md"
     }
   }
 }

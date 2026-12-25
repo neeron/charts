@@ -1,0 +1,21 @@
+apiVersion: v2
+name: github-mcp-proxy
+description: |
+  Self-hosted supergateway + mcp-slim (--unwrap-resources) proxy in front of GitHub's remote MCP server, converting EmbeddedResource (type: "resource") blocks into plain type: "text" blocks.
+type: application
+version: 0.1.0
+# renovate: datasource=npm depName=supergateway
+appVersion: "4.5.0"
+home: https://github.com/neeron/charts
+sources:
+  - https://github.com/neeron/charts/tree/main/charts/github-mcp-proxy
+  - https://github.com/supercorp-ai/supergateway
+  - https://github.com/SalyyS1/mcp-slim
+  - https://github.com/bjw-s-labs/helm-charts
+maintainers:
+  - name: neeron
+    url: https://github.com/NeuronButter
+dependencies:
+  - name: common
+    repository: https://bjw-s-labs.github.io/helm-charts
+    version: 5.3.0

@@ -1,0 +1,27 @@
+# Built and pushed automatically via .github/workflows/build-github-mcp-proxy.yaml
+# to ghcr.io/neeron/github-mcp-proxy (tags: <chart-version>, latest, sha-<short>).
+# Local build with Podman (no Docker-in-Docker required in Kubernetes):
+#   podman build -t ghcr.io/neeron/github-mcp-proxy:0.1.0 -f Containerfile .
+#
+# Architecture:
+#   Client (Gemini / MCP)
+#     -> outer supergateway (Streamable HTTP :8000, auth via SUPERGATEWAY_API_KEY)
+#       -> mcp-slim --unwrap-resources (converts type: "resource" blocks to type: "text")
+#         -> inner supergateway --streamableHttp (upstream https://api.githubcopilot.com/mcp/ with PAT)
+
+FROM node:22-alpine
+
+RUN apk add --no-cache python3 py3-pip git tini \
+  && npm install -g supergateway@4.5.0 \
+  && pip3 install --no-cache-dir --break-system-packages \
+       git+https://github.com/SalyyS1/mcp-slim.git \
+  && npm cache clean --force \
+  && apk del git
+
+USER 1000:1000
+WORKDIR /home/node
+
+EXPOSE 8000
+
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["sh", "-c", "exec supergateway --stdio \"mcp-slim --unwrap-resources -- supergateway --streamableHttp ${UPSTREAM_MCP_URL:-https://api.githubcopilot.com/mcp/} --oauth2Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}\" --outputTransport streamableHttp --port ${PORT:-8000} --apiKey \"${SUPERGATEWAY_API_KEY}\""]
